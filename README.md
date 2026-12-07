@@ -24,3 +24,14 @@ Upload both your app binary and flows to Maestro Cloud.
 - `AC_MAESTRO_REPO_OWNER`: Repository owner. Repository owner (ie: GitHub organization or user slug)
 - `AC_MAESTRO_PULL_ID`: Pull request id. The ID of the pull request this upload originated from
 - `AC_MAESTRO_CLI_VERSION`: Maestro CLI version. Maestro CLI version to be downloaded in your CI (Default: latest)
+
+## Running tests
+
+Unit tests use [bats-core](https://github.com/bats-core/bats-core) and live in `test/test_main.bats`.
+
+```bash
+brew install bats-core   # or: npm install -g bats
+bats test/
+```
+
+`main.sh` can be sourced without running, so the tests load its functions directly. `curl` and `maestro` are stubbed, so tests make no network calls, don't need the Maestro CLI installed, and only write to a temporary directory.
